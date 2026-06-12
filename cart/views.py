@@ -1,3 +1,45 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from products.models import Product
 
-# Create your views here.
+
+def add_to_cart(request, product_id):
+    cart = request.session.get('cart', {})
+
+    product_id = str(product_id)
+
+    if product_id in cart:
+        cart[product_id] += 1
+    else:
+        cart[product_id] = 1
+
+    request.session['cart'] = cart
+
+    return redirect('cart_detail')
+
+
+def cart_detail(request):
+    cart = request.session.get('cart', {})
+
+    cart_items = []
+    total = 0
+
+    for product_id, quantity in cart.items():
+        product = Product.objects.get(id=product_id)
+
+        subtotal = product.price * quantity
+        total += subtotal
+
+        cart_items.append({
+            'product': product,
+            'quantity': quantity,
+            'subtotal': subtotal
+        })
+
+    return render(
+        request,
+        'cart/cart_detail.html',
+        {
+            'cart_items': cart_items,
+            'total': total
+        }
+    )
