@@ -16,6 +16,17 @@ def add_to_cart(request, product_id):
 
     return redirect('cart_detail')
 
+def remove_from_cart(request, product_id):
+    cart = request.session.get('cart', {})
+
+    product_id = str(product_id)
+
+    if product_id in cart:
+        del cart[product_id]
+
+    request.session['cart'] = cart
+
+    return redirect('cart_detail')
 
 def cart_detail(request):
     cart = request.session.get('cart', {})

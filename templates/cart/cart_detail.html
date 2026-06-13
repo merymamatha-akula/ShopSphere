@@ -27,6 +27,11 @@
                     Quantity: {{ item.quantity }}
                 </p>
 
+                <a href="/cart/remove/{{ item.product.id }}/"
+   class="btn btn-danger">
+    Remove
+</a>
+
                 <p>
     Subtotal: ₹{{ item.subtotal }}
 </p>
