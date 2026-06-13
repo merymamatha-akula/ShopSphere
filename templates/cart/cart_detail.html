@@ -24,8 +24,22 @@
                 </p>
 
                 <p>
-                    Quantity: {{ item.quantity }}
-                </p>
+
+    <a href="/cart/decrease/{{ item.product.id }}/"
+       class="btn btn-warning">
+       -
+    </a>
+
+    <strong class="mx-3">
+        {{ item.quantity }}
+    </strong>
+
+    <a href="/cart/increase/{{ item.product.id }}/"
+       class="btn btn-success">
+       +
+    </a>
+
+</p>
 
                 <a href="/cart/remove/{{ item.product.id }}/"
    class="btn btn-danger">

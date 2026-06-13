@@ -28,6 +28,35 @@ def remove_from_cart(request, product_id):
 
     return redirect('cart_detail')
 
+def increase_quantity(request, product_id):
+    cart = request.session.get('cart', {})
+
+    product_id = str(product_id)
+
+    if product_id in cart:
+        cart[product_id] += 1
+
+    request.session['cart'] = cart
+
+    return redirect('cart_detail')
+
+
+def decrease_quantity(request, product_id):
+    cart = request.session.get('cart', {})
+
+    product_id = str(product_id)
+
+    if product_id in cart:
+
+        if cart[product_id] > 1:
+            cart[product_id] -= 1
+        else:
+            del cart[product_id]
+
+    request.session['cart'] = cart
+
+    return redirect('cart_detail')
+
 def cart_detail(request):
     cart = request.session.get('cart', {})
 
