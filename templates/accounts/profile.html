@@ -1,0 +1,174 @@
+{% extends "base_auth.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <!-- LEFT CARD -->
+
+    <div class="auth-card">
+
+        <img src="{% static 'images/logo.png' %}" class="auth-logo">
+
+        <h2>My Profile</h2>
+
+        <p class="subtitle">
+            Manage your personal details
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <!-- Profile Image -->
+
+            <div class="text-center mb-4">
+
+{% if request.user.userprofile.profile_picture %}
+
+    <img src="{{ request.user.userprofile.profile_picture.url }}"
+         class="profile-avatar">
+
+{% elif request.user.userprofile.gender == "Male" %}
+
+    <img src="{% static 'images/male.png' %}"
+         class="profile-avatar">
+
+{% elif request.user.userprofile.gender == "Female" %}
+
+    <img src="{% static 'images/female.png' %}"
+         class="profile-avatar">
+
+{% else %}
+
+    <img src="{% static 'images/default-profile.jpg' %}"
+         class="profile-avatar">
+
+{% endif %}
+
+</div>
+
+            <!-- Username -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Username
+
+                </label>
+
+                <input
+                    class="form-control"
+                    value="{{ request.user.username }}"
+                    readonly>
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Email
+
+                </label>
+
+                <input
+                    class="form-control"
+                    value="{{ request.user.email }}"
+                    readonly>
+
+            </div>
+            <div class="mb-3">
+
+    <label class="form-label">
+
+        Gender
+
+    </label>
+
+    {{ form.gender }}
+
+</div>
+
+            <!-- Phone -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Phone Number
+
+                </label>
+
+                {{ form.phone }}
+
+            </div>
+
+            <!-- Address -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Address
+
+                </label>
+
+                {{ form.address }}
+
+            </div>
+
+            <!-- Profile Picture -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Profile Picture
+
+                </label>
+
+                {{ form.profile_picture }}
+
+            </div>
+
+            <button class="auth-btn">
+
+                Save Changes
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT CARD -->
+
+    <div class="brand-panel d-none d-lg-flex">
+
+        <img src="{% static 'images/logo.png' %}"
+             class="brand-logo">
+
+        <h1>
+
+            ShopSphere Profile
+
+        </h1>
+
+        <p>
+
+            Update your details, manage your account and personalize your shopping experience.
+
+        </p>
+
+        <i class="bi bi-person-circle floating-bag"></i>
+
+    </div>
+
+</div>
+
+{% endblock %}

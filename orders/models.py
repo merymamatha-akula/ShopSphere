@@ -19,10 +19,24 @@ class Order(models.Model):
     city = models.CharField(max_length=100)
     pincode = models.CharField(max_length=10)
 
+    status = models.CharField(
+    max_length=20,
+    default='Pending'
+)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.full_name
+
+    def get_total(self):
+
+        total = 0
+
+        for item in self.items.all():
+            total += item.price * item.quantity
+
+        return total
 
 
 class OrderItem(models.Model):

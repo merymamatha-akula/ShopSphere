@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from products.models import Product
+from django.contrib import messages
 
 
 def add_to_cart(request, product_id):
@@ -7,10 +8,23 @@ def add_to_cart(request, product_id):
 
     product_id = str(product_id)
 
-    if product_id in cart:
-        cart[product_id] += 1
+    product = Product.objects.get(id=product_id)
+
+    current_quantity = cart.get(product_id, 0)
+
+    if current_quantity < product.stock:
+
+        if product_id in cart:
+            cart[product_id] += 1
+        else:
+            cart[product_id] = 1
+
     else:
-        cart[product_id] = 1
+
+        messages.warning(
+            request,
+            f"Only {product.stock} items available in stock."
+        )
 
     request.session['cart'] = cart
 
@@ -33,9 +47,20 @@ def increase_quantity(request, product_id):
 
     product_id = str(product_id)
 
-    if product_id in cart:
-        cart[product_id] += 1
+    product = Product.objects.get(id=product_id)
 
+    if product_id in cart:
+
+        if cart[product_id] < product.stock:
+
+            cart[product_id] += 1
+
+        else:
+
+            messages.warning(
+            request,
+            f"Only {product.stock} items available in stock."
+    )
     request.session['cart'] = cart
 
     return redirect('cart_detail')

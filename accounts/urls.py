@@ -1,28 +1,35 @@
 from django.urls import path
-from .views import register
-
 from django.contrib.auth import views as auth_views
 
+from .views import register, profile
+from .forms import LoginForm
 urlpatterns = [
     path(
-        'register/',
+        "register/",
         register,
-        name='register'
+        name="register"
     ),
 
     path(
-        'login/',
+        "login/",
         auth_views.LoginView.as_view(
-            template_name='accounts/login.html'
+            template_name="accounts/login.html",
+            authentication_form=LoginForm
         ),
-        name='login'
+    name="login"
     ),
 
     path(
-    'logout/',
-    auth_views.LogoutView.as_view(
-        next_page='/'
+        "logout/",
+        auth_views.LogoutView.as_view(
+            next_page="/"
+        ),
+        name="logout"
     ),
-    name='logout'
-),
+
+    path(
+        "profile/",
+        profile,
+        name="profile"
+    ),
 ]

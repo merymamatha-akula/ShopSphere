@@ -9,6 +9,20 @@
 
 <div class="container mt-5">
 
+    {% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert alert-warning">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
     <h1>Shopping Cart</h1>
 
     {% for item in cart_items %}
@@ -63,6 +77,11 @@
     <h3 class="mt-4">
     Total: ₹{{ total }}
 </h3>
+
+<a href="/checkout/"
+   class="btn btn-success">
+    Proceed to Checkout
+</a>
 
 </div>
 

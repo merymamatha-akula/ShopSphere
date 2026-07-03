@@ -10,7 +10,6 @@ def checkout(request):
 
         order = Order.objects.create(
             user=request.user,
-
             full_name=request.POST['full_name'],
             email=request.POST['email'],
             phone=request.POST['phone'],
@@ -29,6 +28,10 @@ def checkout(request):
                 id=product_id
             )
 
+            # Prevent ordering more than available stock
+            if product.stock < quantity:
+                return redirect('cart_detail')
+
             OrderItem.objects.create(
                 order=order,
                 product=product,
@@ -36,17 +39,51 @@ def checkout(request):
                 price=product.price
             )
 
+            # Reduce stock
+            product.stock -= quantity
+            product.save()
+
+        # Empty cart after successful order
         request.session['cart'] = {}
 
         return render(
             request,
-            'orders/success.html'
+            'orders/success.html',
+            {
+                'order': order
+            }
         )
+
+    cart = request.session.get('cart', {})
+
+    from products.models import Product
+
+    cart_items = []
+    total = 0
+
+    for product_id, quantity in cart.items():
+
+        product = Product.objects.get(id=product_id)
+
+        subtotal = product.price * quantity
+        total += subtotal
+
+        cart_items.append({
+            'product': product,
+            'quantity': quantity,
+            'subtotal': subtotal
+        })
 
     return render(
         request,
-        'orders/checkout.html'
+        'orders/checkout.html',
+        {
+            'cart_items': cart_items,
+            'total': total
+        }
     )
+
+
 @login_required
 def my_orders(request):
 

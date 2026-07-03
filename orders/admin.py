@@ -6,13 +6,12 @@ from .models import Order, OrderItem
 class OrderAdmin(admin.ModelAdmin):
 
     list_display = [
-        'user',
-        'full_name',
-        'email',
-        'phone',
-        'city',
-        'created_at'
-    ]
+    'user',
+    'full_name',
+    'city',
+    'status',
+    'created_at'
+]
 
 
 @admin.register(OrderItem)
