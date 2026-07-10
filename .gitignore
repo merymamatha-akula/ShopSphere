@@ -1,23 +1,22 @@
-# Virtual Environment
-venv/
-
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
 
 # Database
 db.sqlite3
 
-# Media uploads
+# Media Files
 media/
 
-# Environment variables
+# Environment Variables
 .env
 
 # VS Code
 .vscode/
 
-# OS files
+# macOS
 .DS_Store
-Thumbs.db
-desktop.ini
