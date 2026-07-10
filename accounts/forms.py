@@ -77,15 +77,13 @@ class ProfileForm(forms.ModelForm):
         model = UserProfile
 
         fields = [
-
             "gender",
-
             "phone",
-
             "address",
-
+            "city",
+            "state",
+            "pincode",
             "profile_picture",
-
         ]
 
         widgets = {
@@ -108,6 +106,27 @@ class ProfileForm(forms.ModelForm):
                     "class": "form-control",
                     "rows": 3,
                     "placeholder": "Address"
+                }
+            ),
+
+            "city": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "City"
+                }
+            ),
+
+            "state": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "State"
+                }
+            ),
+
+            "pincode": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Pincode"
                 }
             ),
 

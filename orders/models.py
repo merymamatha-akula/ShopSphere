@@ -20,23 +20,31 @@ class Order(models.Model):
     pincode = models.CharField(max_length=10)
 
     status = models.CharField(
-    max_length=20,
-    default='Pending'
-)
+        max_length=20,
+        default='Pending'
+    )
+    payment_method = models.CharField(
+        max_length=30,
+        default="Cash on Delivery"
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        default="Pending"
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.full_name
 
+    # ✅ FIXED TOTAL CALCULATION (IMPORTANT)
+    @property
     def get_total(self):
-
-        total = 0
-
-        for item in self.items.all():
-            total += item.price * item.quantity
-
-        return total
+        return sum(
+            item.price * item.quantity
+            for item in self.items.all()
+        )
 
 
 class OrderItem(models.Model):
